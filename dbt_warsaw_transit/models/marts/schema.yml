@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: dim_lines
+    description: "Wymiar linii komunikacji miejskiej (autobusy, tramwaje)"
+    columns:
+      - name: line_id
+        description: "Klucz główny linii (hash MD5 z numeru linii i typu pojazdu)"
+        data_tests:
+          - unique
+          - not_null
+      - name: line_number
+        data_tests:
+          - not_null
+      - name: vehicle_type
+        data_tests:
+          - not_null
+
+  - name: dim_vehicles
+    description: "Wymiar unikalnych pojazdów"
+    columns:
+      - name: vehicle_id
+        description: "Klucz główny pojazdu (hash MD5 z numeru bocznego)"
+        data_tests:
+          - unique
+          - not_null
+      - name: vehicle_number
+        data_tests:
+          - not_null
+
+  - name: fact_positions
+    description: "Tabela faktów z pozycjami GPS i wyliczoną prędkością"
+    columns:
+      - name: line_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_lines')
+              field: line_id
+      - name: vehicle_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_vehicles')
+              field: vehicle_id
+      - name: latitude
+        data_tests:
+          - not_null
+      - name: longitude
+        data_tests:
+          - not_null
+      - name: gps_timestamp
+        data_tests:
+          - not_null

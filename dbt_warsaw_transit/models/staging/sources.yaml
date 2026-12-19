@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw_wtp
+    description: "Surowe dane GPS z API Warszawskiego Transportu Publicznego"
+    schema: public
+    tables:
+      - name: staging_raw_positions
+        description: "Brudnopis, do którego collector.py zrzuca surowe odczyty z GTFS-RT"

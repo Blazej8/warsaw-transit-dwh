@@ -1,3 +1,9 @@
 ﻿.env
 __pycache__/
 *.pyc
+.venv/
+
+logs/
+dbt_warsaw_transit/target/
+dbt_warsaw_transit/dbt_packages/
+dbt_warsaw_transit/logs/
